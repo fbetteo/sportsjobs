@@ -41,6 +41,7 @@ tweepy = "4.15.0"
 
 [tool.poetry.group.dev.dependencies]
 ipykernel = "^6.29.5"
+matplotlib = "^3.10"
 
 [build-system]
 requires = ["poetry-core"]
