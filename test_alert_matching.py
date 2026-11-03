@@ -71,6 +71,13 @@ class NormalizationAndMatchingTests(unittest.TestCase):
         self.assertEqual(result.tier, "strong")
         self.assertEqual(set(result.matched_categories), {"sport_list", "hours"})
 
+    def test_united_states_alert_matches_long_country_name(self):
+        result = match_job(
+            job(1, country="united states of america"),
+            {"country": ["united states"]},
+        )
+        self.assertEqual(result.tier, "strong")
+
     def test_country_and_work_mode_are_both_required(self):
         remote_job = job(
             1,

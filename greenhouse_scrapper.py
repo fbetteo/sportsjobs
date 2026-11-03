@@ -750,6 +750,15 @@ try:
                     }
                 ],
             },
+            "Eversports": {
+                "greenhouse_name": "eversports",
+                "logo": [
+                    {
+                        "url": "https://www.eversportsmanager.com/icon.svg",
+                        "filename": "eversports.svg",
+                    }
+                ],
+            },
         }
 
         for company, attributes in companies.items():

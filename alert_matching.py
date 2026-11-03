@@ -21,6 +21,7 @@ VALUE_ALIASES = {
     "full time": "fulltime",
     "full-time": "fulltime",
     "part-time": "part time",
+    "united states of america": "united states",
 }
 
 

@@ -24,6 +24,30 @@ COMPANIES = {
             }
         ],
     },
+    "Two Circles": {
+        "account": "twocircles",
+        "logo": [
+            {
+                "url": (
+                    "https://workablehr.s3.amazonaws.com/uploads/account/"
+                    "open_graph_logo/584058/social"
+                ),
+                "filename": "two_circles.png",
+            }
+        ],
+    },
+    "Novibet": {
+        "account": "novibet",
+        "logo": [
+            {
+                "url": (
+                    "https://workablehr.s3.amazonaws.com/uploads/account/"
+                    "open_graph_logo/359871/social"
+                ),
+                "filename": "novibet.png",
+            }
+        ],
+    },
 }
 
 

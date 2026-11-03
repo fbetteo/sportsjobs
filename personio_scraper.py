@@ -128,6 +128,15 @@ try:
                     }
                 ],
             },
+            "Sportec Solutions": {
+                "personio_name": "sportec-solutions",
+                "logo": [
+                    {
+                        "url": "https://assets.cdn.personio.de/logos/220275/social/2ae03eea8968dd289f1af2494742ed39.jpg",
+                        "filename": "sportec-solutions.jpg",
+                    }
+                ],
+            },
         }
 
         for company, attributes in companies.items():
@@ -147,34 +156,25 @@ try:
                 continue
 
             for position in root.findall("position"):
-                # Extract basic job information
-                job_id = position.find("id")
-                title = position.find("name")
-                office = position.find("office")
-                department = position.find("department")
-                employment_type = position.find("employmentType")
-                seniority = position.find("seniority")
-                schedule = position.find("schedule")
-                keywords = position.find("keywords")
-                created_at = position.find("createdAt")
+                # Personio omits elements such as <keywords> on some boards
+                def field_text(tag, default=""):
+                    element = position.find(tag)
+                    if element is None or not element.text:
+                        return default
+                    return element.text
 
                 # Extract job descriptions
                 job_descriptions = position.find("jobDescriptions")
 
-                if job_id is None or title is None:
+                if position.find("id") is None or position.find("name") is None:
                     continue
 
-                job_id_text = job_id.text if job_id.text else ""
-                title_text = title.text if title.text else ""
-                office_text = office.text if office.text else ""
-                department_text = department.text if department.text else ""
-                employment_type_text = (
-                    employment_type.text if employment_type.text else "permanent"
-                )
-                seniority_text = seniority.text if seniority.text else "experienced"
-                schedule_text = schedule.text if schedule.text else "full-time"
-                keywords_text = keywords.text if keywords.text else ""
-                created_at_text = created_at.text if created_at.text else ""
+                job_id_text = field_text("id")
+                title_text = field_text("name")
+                office_text = field_text("office")
+                seniority_text = field_text("seniority", "experienced")
+                schedule_text = field_text("schedule", "full-time")
+                keywords_text = field_text("keywords")
 
                 # Build job URL
                 url = f"https://{attributes['personio_name']}.jobs.personio.com/job/{job_id_text}"
