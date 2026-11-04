@@ -832,8 +832,9 @@ try:
                 location = job["location"]["name"]
 
                 try:
-                    country = find_country(location)["country"]
-                    country_code = find_country(location)["country_code"]
+                    country_info = find_country(location)
+                    country = country_info["country"]
+                    country_code = country_info["country_code"]
                 except:
                     country = "united states"
                     country_code = "US"

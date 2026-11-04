@@ -423,8 +423,9 @@ try:
                 url = job["jobUrl"]
                 location = job["location"]
 
-                country = find_country(location)["country"]
-                country_code = find_country(location)["country_code"]
+                country_info = find_country(location)
+                country = country_info["country"]
+                country_code = country_info["country_code"]
 
                 if (
                     ("remote" in location.lower())
