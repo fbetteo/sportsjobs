@@ -72,7 +72,9 @@ conn = start_postgres_connection()
 
 try:
     with conn as conn:
-        latest_jobs = get_recent_jobs(conn)
+        # A failed scraper step aborts run_scripts.sh before this script, so a one-day window
+        # never submits that day's jobs. Resubmitting is harmless (~25 jobs/day vs 200/day quota).
+        latest_jobs = get_recent_jobs(conn, days=3)
         urls_to_submit = []
 
         for job in latest_jobs:
@@ -86,6 +88,8 @@ try:
                 ENDPOINT, method="POST", body=content
             )
             print(f"Google Indexing API Status: {response.status}")
+            if response.status != 200:
+                print(f"Google Indexing API rejected {url}: {response_content[:300]!r}")
 
         # Bing IndexNow API submission
         if INDEXNOW_API_KEY and INDEXNOW_HOST:
