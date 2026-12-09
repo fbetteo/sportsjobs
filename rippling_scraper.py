@@ -55,6 +55,24 @@ try:
                     }
                 ],
             },
+            "NWSL": {
+                "board_name": "nwsl",
+                "logo": [
+                    {
+                        "url": "https://images.nwslsoccer.com/image/private/t_ratio16_9-size50-c_pad/v1747749050/prd/assets/assets/fallback-image-color.png",
+                        "filename": "nwsl.png",
+                    }
+                ],
+            },
+            "PFF": {
+                "board_name": "pff-careers",
+                "logo": [
+                    {
+                        "url": "https://www.google.com/s2/favicons?domain=pff.com&sz=256",
+                        "filename": "pff.png",
+                    }
+                ],
+            },
             "boston_legacy_fc": {
                 "board_name": "nwsl-boston-open-positions",
                 "logo": [

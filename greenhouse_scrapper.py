@@ -188,6 +188,24 @@ try:
                     }
                 ],
             },
+            "Onyx Odds": {
+                "greenhouse_name": "onyxodds",
+                "logo": [
+                    {
+                        "url": "https://cdn.sanity.io/images/ki9n552h/production/21474d3b8ab0cdc1ff0f0b14446d7b978be54c02-1200x623.png?w=1200&q=85&auto=format",
+                        "filename": "onyx_odds.png",
+                    }
+                ],
+            },
+            "Biocore": {
+                "greenhouse_name": "biomechanicsconsultingandresearchllc",
+                "logo": [
+                    {
+                        "url": "https://s8-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/214/300/original/biocore-logo-sig.png?1718205880",
+                        "filename": "biocore.png",
+                    }
+                ],
+            },
             "Genius Sports": {
                 "greenhouse_name": "geniussports",
                 "logo": [

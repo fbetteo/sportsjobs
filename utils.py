@@ -121,10 +121,18 @@ def add_sport_list(title, description):
         re.IGNORECASE,
     ):
         sport_list += ["Basketball"]
-    elif re.search(r"\b(?:football|NFL)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Football - NFL"]
     elif re.search(
-        r"\b(?:football|soccer|MLS)\b", title + " " + description, re.IGNORECASE
+        r"\b(?:NFL|American football|college football|gridiron|Super Bowl)\b",
+        title + " " + description,
+        re.IGNORECASE,
+    ):
+        sport_list += ["Football - NFL"]
+    # Plain "football" means soccer: NFL postings name the NFL, soccer ones often say only football.
+    elif re.search(
+        r"\b(?:football|soccer|MLS|NWSL|Premier League|EFL|UEFA|FIFA|Champions League"
+        r"|La Liga|Bundesliga|Serie A|FC)\b",
+        title + " " + description,
+        re.IGNORECASE,
     ):
         sport_list += ["Football - Soccer"]
     elif re.search(r"\b(?:baseball|MLB)\b", title + " " + description, re.IGNORECASE):

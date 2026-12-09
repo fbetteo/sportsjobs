@@ -128,6 +128,15 @@ try:
                     }
                 ],
             },
+            "Audi F1 Team": {
+                "personio_name": "audif1",
+                "logo": [
+                    {
+                        "url": "https://assets.cdn.personio.de/logos/153346/social/9826b4144514cf010a07630d33907e10.png",
+                        "filename": "audi_f1.png",
+                    }
+                ],
+            },
             "Sportec Solutions": {
                 "personio_name": "sportec-solutions",
                 "logo": [

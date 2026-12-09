@@ -36,6 +36,27 @@ COMPANIES = {
             }
         ],
     },
+    "Starlizard": {
+        "account": "starlizard",
+        "logo": [
+            {
+                "url": "https://www.google.com/s2/favicons?domain=starlizard.com&sz=256",
+                "filename": "starlizard.png",
+            }
+        ],
+    },
+    "Twenty First Group": {
+        "account": "twenty-first-group",
+        "logo": [
+            {
+                "url": (
+                    "https://workablehr.s3.amazonaws.com/uploads/account/"
+                    "open_graph_logo/476286/social"
+                ),
+                "filename": "twenty_first_group.png",
+            }
+        ],
+    },
     "Novibet": {
         "account": "novibet",
         "logo": [

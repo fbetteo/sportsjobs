@@ -101,6 +101,24 @@ try:
                     }
                 ],
             },
+            "Oddin.gg": {
+                "lever_name": "oddin",
+                "logo": [
+                    {
+                        "url": "https://oddin.gg/cdn/1244cac303bd3f0e01a89a2a5af7b40d5fb3d416_450x418_e041f4bedd.png",
+                        "filename": "oddin.png",
+                    }
+                ],
+            },
+            "Sporttrade": {
+                "lever_name": "sporttradeinc",
+                "logo": [
+                    {
+                        "url": "https://cdn.builder.io/api/v1/image/assets%2Ff127073fccdc44a590bf4362d8bb100b%2Fe6143917114c4e549d9d1a1ca8a4258c",
+                        "filename": "sporttrade.png",
+                    }
+                ],
+            },
             "Brooks Running": {
                 "lever_name": "brooksrunning",
                 "logo": [

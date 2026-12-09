@@ -77,6 +77,13 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
+echo "feed scrapers (recruitee, teamtailor, pinpoint) running"
+python feed_scrapers.py
+if [ $? -ne 0 ]; then
+    echo "script feed_scrapers.py failed"
+    exit 1
+fi
+
 
 echo "scraping nba"
 python scrape_nba/nba_scrapers.py
