@@ -102,8 +102,9 @@ try:
                 + job.get("country", "").capitalize(),
                 "kind": "link",
                 "sr": SUBREDDIT,
-                "url": f"https://sportsjobs.online/jobs/{job['slug']}"
-                + f"?utm_source=reddit&utm_medium=bot_{SUBREDDIT}",
+                # Plain canonical URL: Google indexed the utm-tagged links as separate pages,
+                # and GA4 already attributes these visits to reddit.com as a referral.
+                "url": f"https://www.sportsjobs.online/jobs/{job['slug']}",
                 "resubmit": "true",
                 "api_type": "json",
                 "sendreplies": "true",
