@@ -69,6 +69,18 @@ COMPANIES = {
             }
         ],
     },
+    "Spotlight Sports Group": {
+        "account": "spotlightsportsgroup",
+        "logo": [
+            {
+                "url": (
+                    "https://workablehr.s3.amazonaws.com/uploads/account/"
+                    "open_graph_logo/329679/social"
+                ),
+                "filename": "spotlight_sports_group.png",
+            }
+        ],
+    },
 }
 
 

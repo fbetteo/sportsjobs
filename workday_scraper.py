@@ -291,6 +291,73 @@ COMPANIES = {
         ],
         "sport_list": ["Hockey"],
     },
+    "Flutter": {
+        "host": "flutterbe.wd3.myworkdayjobs.com",
+        "tenant": "flutterbe",
+        "site": "Group_External",
+        "logo": [
+            {
+                "url": "https://flutterbe.wd3.myworkdayjobs.com/Group_External/assets/logo",
+                "filename": "flutter.png",
+            }
+        ],
+    },
+    "IMG": {
+        "host": "wwecorp.wd5.myworkdayjobs.com",
+        "tenant": "wwecorp",
+        "site": "IMG",
+        "logo": [
+            {
+                "url": "https://wwecorp.wd5.myworkdayjobs.com/IMG/assets/logo",
+                "filename": "img.jpg",
+            }
+        ],
+    },
+    "CAA": {
+        "host": "caa.wd1.myworkdayjobs.com",
+        "tenant": "caa",
+        "site": "Careers",
+        "logo": [
+            {
+                "url": "https://caa.wd1.myworkdayjobs.com/Careers/assets/logo",
+                "filename": "caa.png",
+            }
+        ],
+    },
+    "PUMA": {
+        "host": "puma.wd502.myworkdayjobs.com",
+        "tenant": "puma",
+        "site": "Jobs_at_Puma",
+        "logo": [
+            {
+                "url": "https://puma.wd502.myworkdayjobs.com/Jobs_at_Puma/assets/logo",
+                "filename": "puma.png",
+            }
+        ],
+    },
+    "Deckers Brands": {
+        "host": "deckers.wd5.myworkdayjobs.com",
+        "tenant": "deckers",
+        "site": "Deckers",
+        "logo": [
+            {
+                "url": "https://deckers.wd5.myworkdayjobs.com/Deckers/assets/logo",
+                "filename": "deckers.png",
+            }
+        ],
+    },
+    "TaylorMade Golf": {
+        "host": "taylormadegolf.wd5.myworkdayjobs.com",
+        "tenant": "taylormadegolf",
+        "site": "taylormadegolf",
+        "logo": [
+            {
+                "url": "https://taylormadegolf.wd5.myworkdayjobs.com/taylormadegolf/assets/logo",
+                "filename": "taylormade_golf.png",
+            }
+        ],
+        "sport_list": ["Golf"],
+    },
 }
 
 
@@ -352,7 +419,9 @@ class WorkdayCompanyScraper(base_scraper.companyscraper.CompanyScraper):
             )
             response.raise_for_status()
             payload = response.json()
-            total = payload.get("total", 0)
+            # Some tenants (e.g. PUMA) report the real total only on the first page and 0 after it.
+            if total is None:
+                total = payload.get("total", 0)
             postings = payload.get("jobPostings", [])
             if not postings:
                 break

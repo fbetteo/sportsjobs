@@ -51,6 +51,8 @@ class FindCountryTests(unittest.TestCase):
             "Remote - US": "united states",
             "St. Petersburg · FL": "united states",
             "Voorhees Township · NJ": "united states",
+            "Happy Valley, Hong Kong Island, HK": "hong kong",
+            "PGS Hong Kong Office, Hong Kong": "hong kong",
         }
         for location, country in cases.items():
             with self.subTest(location=location):

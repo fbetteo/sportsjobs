@@ -266,6 +266,9 @@ EXPLICIT_COUNTRIES = {
     "northern ireland": {"country": "united kingdom", "country_code": "GB"},
     "can": {"country": "canada", "country_code": "CA"},
     "canada": {"country": "canada", "country_code": "CA"},
+    # The geocoder files Hong Kong under China (CN).
+    "hk": {"country": "hong kong", "country_code": "HK"},
+    "hong kong": {"country": "hong kong", "country_code": "HK"},
 }
 # US state codes that are not also country codes seen in job locations: "Berlin, DE",
 # "Bangalore, IN", "Toronto, CA", "Tel Aviv, IL" etc. are left to the geocoder.

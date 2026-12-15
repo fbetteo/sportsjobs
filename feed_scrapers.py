@@ -128,6 +128,27 @@ COMPANIES = {
         "feed_url": "https://opendorse.bamboohr.com/careers/list",
         "logo": favicon_logo("opendorse.com", "opendorse.png"),
     },
+    "SailGP": {
+        "ats": "bamboohr",
+        "feed_url": "https://sailgp.bamboohr.com/careers/list",
+        "logo": favicon_logo("sailgp.com", "sailgp.png"),
+    },
+    "Sportable": {
+        "ats": "bamboohr",
+        "feed_url": "https://sportable.bamboohr.com/careers/list",
+        "logo": favicon_logo("sportable.com", "sportable.png"),
+    },
+    "World Anti-Doping Agency": {
+        "ats": "bamboohr",
+        "feed_url": "https://wada.bamboohr.com/careers/list",
+        "logo": favicon_logo("wada-ama.org", "wada.png"),
+    },
+    # The feed only lists the newest 20 of HKJC's ~300 openings; daily runs still catch new ones.
+    "Hong Kong Jockey Club": {
+        "ats": "successfactors",
+        "feed_url": "https://careers.hkjc.com/services/rss/job/?locale=en_US",
+        "logo": favicon_logo("hkjc.com", "hong_kong_jockey_club.png"),
+    },
 }
 
 
