@@ -50,6 +50,16 @@ COMPANIES = {
             }
         ],
     },
+    "Los Angeles Dodgers": {
+        "identifier": "ladodgers",
+        "logo": [
+            {
+                "url": "https://www.mlbstatic.com/team-logos/119.svg",
+                "filename": "los_angeles_dodgers.svg",
+            }
+        ],
+        "sport_list": ["Baseball"],
+    },
 }
 
 API_URL = "https://api.smartrecruiters.com/v1/companies"
@@ -64,6 +74,7 @@ class SmartRecruitersCompanyScraper(base_scraper.companyscraper.CompanyScraper):
         self.company = company
         self.identifier = attributes["identifier"]
         self.logo = attributes["logo"]
+        self.sport_list = attributes.get("sport_list")
         self.session = session or requests.Session()
         self.keywords = [*self.keywords, "ai", "quant", "trader", "trading"]
 
@@ -132,6 +143,8 @@ class SmartRecruitersCompanyScraper(base_scraper.companyscraper.CompanyScraper):
             )
             location = location_fields(posting.get("location") or {})
             other_data = {"company": self.company}
+            if self.sport_list is not None:
+                other_data["sport_list"] = self.sport_list
             for field in ("country", "country_code", "remote"):
                 if field in location:
                     other_data[field] = location[field]

@@ -112,47 +112,55 @@ def is_remote_global(full_description):
 # print(is_remote_global(full_description))
 
 
-def add_sport_list(title, description):
-    # Sport
-    sport_list = []
-    if re.search(
-        r"\b(?:basketball|nba)\b",
-        title + " " + description,
-        re.IGNORECASE,
-    ):
-        sport_list += ["Basketball"]
-    elif re.search(
-        r"\b(?:NFL|American football|college football|gridiron|Super Bowl)\b",
-        title + " " + description,
-        re.IGNORECASE,
-    ):
-        sport_list += ["Football - NFL"]
-    # Plain "football" means soccer: NFL postings name the NFL, soccer ones often say only football.
-    elif re.search(
+# In priority order, used to break ties.
+SPORT_PATTERNS = {
+    "Basketball": r"\b(?:basketball|nba)\b",
+    "Football - NFL": r"\b(?:NFL|American football|college football|gridiron|Super Bowl)\b",
+    "Football - Soccer": (
         r"\b(?:football|soccer|MLS|NWSL|Premier League|EFL|UEFA|FIFA|Champions League"
-        r"|La Liga|Bundesliga|Serie A|FC)\b",
-        title + " " + description,
-        re.IGNORECASE,
-    ):
-        sport_list += ["Football - Soccer"]
-    elif re.search(r"\b(?:baseball|MLB)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Baseball"]
-    elif re.search(r"\b(?:hockey|NHL)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Hockey"]
-    elif re.search(r"\b(?:golf|PGA)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Golf"]
-    elif re.search(r"\b(?:tennis|ATP)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Tennis"]
-    elif re.search(r"\b(?:rugby|NRL)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Rugby"]
-    elif re.search(r"\b(?:mma|ufc)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["MMA"]
-    elif re.search(r"\b(?:boxing)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Boxing"]
-    elif re.search(r"\b(?:formula1)\b", title + " " + description, re.IGNORECASE):
-        sport_list += ["Formula 1"]
+        r"|La Liga|Bundesliga|Serie A|FC)\b"
+    ),
+    "Baseball": r"\b(?:baseball|MLB)\b",
+    "Hockey": r"\b(?:hockey|NHL)\b",
+    "Golf": r"\b(?:golf|PGA)\b",
+    "Tennis": r"\b(?:tennis|ATP)\b",
+    "Rugby": r"\b(?:rugby|NRL)\b",
+    "MMA": r"\b(?:mma|ufc)\b",
+    "Boxing": r"\bboxing\b",
+    "Formula 1": r"\bformula ?(?:1|one)\b",
+}
 
-    return sport_list
+
+def _count_sports(text, is_nfl):
+    counts = {
+        sport: len(re.findall(pattern, text, re.IGNORECASE))
+        for sport, pattern in SPORT_PATTERNS.items()
+    }
+    # Plain "football" means soccer: NFL postings name the NFL, soccer ones often say only football.
+    if is_nfl:
+        plain_football = len(re.findall(r"\bfootball\b", text, re.IGNORECASE))
+        counts["Football - Soccer"] -= plain_football
+        counts["Football - NFL"] += plain_football
+    return counts
+
+
+def add_sport_list(title, description):
+    """Sport named in the title, else the one with over two thirds of the description's sport mentions.
+
+    Descriptions often list every sport the company works with; those get no tag.
+    """
+    is_nfl = bool(
+        re.search(SPORT_PATTERNS["Football - NFL"], title + " " + description, re.IGNORECASE)
+    )
+    title_counts = _count_sports(title, is_nfl)
+    if any(title_counts.values()):
+        return [max(title_counts, key=title_counts.get)]
+
+    counts = _count_sports(description, is_nfl)
+    sport = max(counts, key=counts.get)
+    if counts[sport] * 3 > sum(counts.values()) * 2:
+        return [sport]
+    return []
 
 
 def add_industry(title, description):

@@ -81,6 +81,15 @@ COMPANIES = {
             }
         ],
     },
+    "Cadillac F1 Team": {
+        "account": "cadillacf1team",
+        "logo": [
+            {
+                "url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/606361/logo",
+                "filename": "cadillac_f1.png",
+            }
+        ],
+    },
 }
 
 

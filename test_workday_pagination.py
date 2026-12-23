@@ -55,5 +55,49 @@ class WorkdayPaginationTests(unittest.TestCase):
         self.assertEqual(jobs[-1]["title"], "Data Analyst 44")
 
 
+class JobDetailSession:
+    def __init__(self, country, code):
+        self.country = {"descriptor": country}
+        self.code = {"alpha2Code": code}
+
+    def get(self, _url, timeout):
+        return FakeResponse(
+            {
+                "jobPostingInfo": {
+                    "posted": True,
+                    "canApply": True,
+                    "location": "Head Office",
+                    "country": self.country,
+                    "jobRequisitionLocation": {"country": self.code},
+                }
+            }
+        )
+
+
+class WorkdayCountryTests(unittest.TestCase):
+    def scraped_country(self, country, code):
+        scraper = WorkdayCompanyScraper(
+            "Topgolf",
+            {"host": "x.wd1.myworkdayjobs.com", "tenant": "x", "site": "Careers", "logo": []},
+            existing_urls=[],
+            session=JobDetailSession(country, code),
+        )
+        job = {
+            "title": "Data Engineer",
+            "url": "https://x.wd1.myworkdayjobs.com/Careers/job/Dallas/Data-Engineer_R1",
+            "external_path": "/job/Dallas/Data-Engineer_R1",
+        }
+        other_data = scraper._scrape_job(job)["other_data"]
+        return other_data["country"], other_data["country_code"]
+
+    def test_us_jobs_use_the_country_name_the_site_filters_on(self):
+        self.assertEqual(
+            self.scraped_country("United States of America", "US"), ("united states", "US")
+        )
+
+    def test_other_countries_keep_their_workday_name(self):
+        self.assertEqual(self.scraped_country("Germany", "DE"), ("germany", "DE"))
+
+
 if __name__ == "__main__":
     unittest.main()

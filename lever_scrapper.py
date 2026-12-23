@@ -128,37 +128,10 @@ try:
                     }
                 ],
             },
-            "Kickoff": {
-                "lever_name": "Kickoff",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/537a8842-2bd0-43b4-bb27-fc6c26450c29-1706218622648.png",
-                        "filename": "kickoff.png",
-                    }
-                ],
-            },
             "SportAlliance": {
                 "lever_name": "sportalliance",
                 "logo": [],
                 "europe": True,
-            },
-            "Dream Sports": {
-                "lever_name": "dreamsports",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3-us-west-2.amazonaws.com/58d80c3e-b78b-4751-b256-c1dd090370f2-1588151685110.png",
-                        "filename": "dreamsports.png",
-                    }
-                ],
-            },
-            "Grundens": {
-                "lever_name": "Grundens",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/c7c1d8a4-cf7f-459f-8422-96ab19215b0f-1612978037834.png",
-                        "filename": "grundens.png",
-                    }
-                ],
             },
             "Betr": {
                 "lever_name": "betr",
@@ -178,48 +151,12 @@ try:
                     }
                 ],
             },
-            "Fnatic": {
-                "lever_name": "fnatic",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.amazonaws.com/80d1f71b-c66f-4193-8bb1-85dfda9a629e-1580903456170.png",
-                        "filename": "fnatic.png",
-                    }
-                ],
-            },
             "CrossFit": {
                 "lever_name": "crossfit",
                 "logo": [
                     {
                         "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/7744085c-b7f6-4d4a-b5b2-9f310e0bb564-1646405943505.png",
                         "filename": "crossfit.png",
-                    }
-                ],
-            },
-            "Decathlon": {
-                "lever_name": "decathlon",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3-us-west-2.amazonaws.com/96301246-02ad-40a1-92bf-2bd7cc356619-1595317253089.png",
-                        "filename": "decathlon.png",
-                    }
-                ],
-            },
-            "Tactical": {
-                "lever_name": "tactical",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/536e5a0b-3b30-4a95-8eb4-104733be2bed-1695288810431.png",
-                        "filename": "tactical.png",
-                    }
-                ],
-            },
-            "Therabody": {
-                "lever_name": "therabodycorp",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/bda14eb5-db87-42eb-bff3-8f519839d998-1694110621453.png",
-                        "filename": "therabody.png",
                     }
                 ],
             },
@@ -268,39 +205,12 @@ try:
                     }
                 ],
             },
-            "Nemesis Corporation": {
-                "lever_name": "nemesiscorporation",
-                "logo": [
-                    {
-                        "url": "",
-                        "filename": "nemesis.png",
-                    }
-                ],
-            },
-            "Luni": {
-                "lever_name": "luni",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/c0367655-c9e3-4700-996c-b2f3fd130ba9-1657619706201.png",
-                        "filename": "luni.png",
-                    }
-                ],
-            },
             "Legend": {
                 "lever_name": "Legend",
                 "logo": [
                     {
                         "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/7215073c-e908-41d8-a877-4199bc726c98-1698847110583.png",
                         "filename": "legend.png",
-                    }
-                ],
-            },
-            "Catena Media": {
-                "lever_name": "catenamedia",
-                "logo": [
-                    {
-                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/497dbfe7-452f-4344-98bd-8610d270084d-1599066587951.png",
-                        "filename": "catenamedia.png",
                     }
                 ],
             },
@@ -312,33 +222,24 @@ try:
                         "filename": "alltrails.png",
                     }
                 ],
-                "Simplebet": {
-                    "lever_name": "simplebet",
-                    "logo": [
-                        {
-                            "url": "https://lever-client-logos.s3-us-west-2.amazonaws.com/23bcb157-0aad-44d5-a8bf-43f1d6e6aeea-1589315589879.png",
-                            "filename": "simplebet.png",
-                        }
-                    ],
-                },
-                "San Francisco Giants": {
-                    "lever_name": "sfgiants",
-                    "logo": [
-                        {
-                            "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/0c75e9ce-4a01-454d-9b83-5da9331aab0b-1694102446828.png",
-                            "filename": "sfgiants.png",
-                        }
-                    ],
-                },
-                "kolibrigames": {
-                    "lever_name": "kolibrigames",
-                    "logo": [
-                        {
-                            "url": "https://lever-client-logos.s3-us-west-2.amazonaws.com/8e9bbc0e-3d99-4d11-af56-fdce7b84ffb2-1586436732207.png",
-                            "filename": "kolibrigames.png",
-                        }
-                    ],
-                },
+            },
+            "San Francisco Giants": {
+                "lever_name": "sfgiants",
+                "logo": [
+                    {
+                        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/0c75e9ce-4a01-454d-9b83-5da9331aab0b-1694102446828.png",
+                        "filename": "sfgiants.png",
+                    }
+                ],
+            },
+            "kolibrigames": {
+                "lever_name": "kolibrigames",
+                "logo": [
+                    {
+                        "url": "https://lever-client-logos.s3-us-west-2.amazonaws.com/8e9bbc0e-3d99-4d11-af56-fdce7b84ffb2-1586436732207.png",
+                        "filename": "kolibrigames.png",
+                    }
+                ],
             },
             # # "Betstamp": {
             # #     "lever_name": "Betstamp",
