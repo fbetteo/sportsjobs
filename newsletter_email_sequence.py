@@ -103,10 +103,10 @@ def get_day2_email_template(name=""):
 
     <!-- CTA -->
     <div style="text-align:center; margin:24px 0;">
-      <a href="https://sportsjobs.online/signup?utm_source=onboarding&utm_medium=email&utm_campaign=e2_value"
+      <a href="https://sportsjobs.online/signup?utm_source=onboarding&utm_medium=email&utm_campaign=e2_value&coupon=NEWSLETTERPROMO"
          style="display:inline-block; background-color:#030712; color:#FFFFFF; text-decoration:none; padding:12px 20px; border-radius:8px; font-weight:bold;">
         Unlock full access. 33% off <br>
-        Code: NEWSLETTERPROMO
+        Code NEWSLETTERPROMO applied automatically
       </a>
     </div>
 
@@ -162,10 +162,10 @@ def get_day4_email_template(name=""):
     </p>
 
     <div style="text-align:center; margin:24px 0;">
-      <a href="https://sportsjobs.online/upgrade?coupon=NEWSLETTERPROMO&utm_source=onboarding&utm_medium=email&utm_campaign=e3_objections"
+      <a href="https://sportsjobs.online/signup?coupon=NEWSLETTERPROMO&utm_source=onboarding&utm_medium=email&utm_campaign=e3_objections"
          style="display:inline-block; background-color:#030712; color:#FFFFFF; text-decoration:none; padding:12px 20px; border-radius:8px; font-weight:bold;">
         Join now. 33% off <br>
-        Code: NEWSLETTERPROMO
+        Code NEWSLETTERPROMO applied automatically
       </a>
     </div>
 
@@ -209,10 +209,10 @@ def get_day6_email_template(name=""):
     </p>
 
     <div style="text-align:center; margin:24px 0;">
-      <a href="https://sportsjobs.online/signup?utm_source=onboarding&utm_medium=email&utm_campaign=e4_push"
+      <a href="https://sportsjobs.online/signup?utm_source=onboarding&utm_medium=email&utm_campaign=e4_push&coupon=NEWSLETTERPROMO"
          style="display:inline-block; background-color:#030712; color:#FFFFFF; text-decoration:none; padding:12px 20px; border-radius:8px; font-weight:bold;">
         Upgrade now. 33% off <br>
-        Code: NEWSLETTERPROMO
+        Code NEWSLETTERPROMO applied automatically
       </a>
     </div>
 
