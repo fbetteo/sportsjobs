@@ -339,6 +339,24 @@ try:
                     }
                 ],
             },
+            "GR8 Tech": {
+                "name": "GR8-TECH",
+                "logo": [
+                    {
+                        "url": "https://www.google.com/s2/favicons?domain=gr8.tech&sz=256",
+                        "filename": "gr8tech.png",
+                    }
+                ],
+            },
+            "Fnatic": {
+                "name": "fnatic",
+                "logo": [
+                    {
+                        "url": "https://www.google.com/s2/favicons?domain=fnatic.com&sz=256",
+                        "filename": "fnatic.png",
+                    }
+                ],
+            },
             "Tonal": {
                 "name": "tonal",
                 "logo": [
@@ -357,6 +375,7 @@ try:
             )
 
             if response.status_code != 200:
+                print(f"Error {response.status_code} for {company}")
                 continue
             for job in response.json()["jobs"]:
                 if not title_matches_keywords(job["title"], TECH_TITLE_KEYWORDS):

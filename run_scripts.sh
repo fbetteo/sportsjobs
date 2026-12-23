@@ -252,6 +252,15 @@ if [ $? -ne 0 ]; then
     echo "testimonial_request_sequence.py failed - continuing with other scripts"
 fi
 
+# Once a week, list job boards that stopped answering so dead sources get noticed
+if [ "$day_of_week" -eq 1 ]; then
+    echo "checking job boards"
+    python check_boards.py
+    if [ $? -ne 0 ]; then
+        echo "check_boards.py found broken boards - continuing with other scripts"
+    fi
+fi
+
 python deindex_expired_jobs.py
 if [ $? -ne 0 ]; then
     echo "deindex_expired_jobs.py failed"

@@ -6,6 +6,7 @@ import requests
 import base_scraper.companyscraper
 from hetzner_utils import get_urls_by_domain, start_postgres_connection
 from job_titles import title_matches_keywords
+from utils import EXPLICIT_COUNTRIES
 from workday_parsing import (
     canonicalize_workday_url,
     is_active_posting,
@@ -313,6 +314,29 @@ COMPANIES = {
             }
         ],
     },
+    "TKO": {
+        "host": "wwecorp.wd5.myworkdayjobs.com",
+        "tenant": "wwecorp",
+        "site": "TKO",
+        "logo": [
+            {
+                "url": "https://wwecorp.wd5.myworkdayjobs.com/TKO/assets/logo",
+                "filename": "tko.png",
+            }
+        ],
+    },
+    "Topgolf": {
+        "host": "topgolf.wd501.myworkdayjobs.com",
+        "tenant": "topgolf",
+        "site": "TopgolfCareers",
+        "logo": [
+            {
+                "url": "https://topgolf.wd501.myworkdayjobs.com/TopgolfCareers/assets/logo",
+                "filename": "topgolf.png",
+            }
+        ],
+        "sport_list": ["Golf"],
+    },
     "CAA": {
         "host": "caa.wd1.myworkdayjobs.com",
         "tenant": "caa",
@@ -492,7 +516,10 @@ class WorkdayCompanyScraper(base_scraper.companyscraper.CompanyScraper):
             country_code = (requisition_location.get("country") or {}).get("alpha2Code")
             other_data = {"company": self.company}
             if country:
-                other_data["country"] = country.lower()
+                country = country.lower()
+                # Workday says "United States of America"; the site filters on "united states".
+                known = EXPLICIT_COUNTRIES.get(country)
+                other_data["country"] = known["country"] if known else country
             if country_code:
                 other_data["country_code"] = country_code.upper()
             if self.sport_list is not None:

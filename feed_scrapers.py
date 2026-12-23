@@ -143,6 +143,26 @@ COMPANIES = {
         "feed_url": "https://wada.bamboohr.com/careers/list",
         "logo": favicon_logo("wada-ama.org", "wada.png"),
     },
+    "Trackman": {
+        "ats": "recruitee",
+        "feed_url": "https://trackman.recruitee.com/api/offers/",
+        "logo": favicon_logo("trackman.com", "trackman.png"),
+    },
+    "Swish Analytics": {
+        "ats": "teamtailor",
+        "feed_url": "https://swishanalytics.na.teamtailor.com/jobs.rss",
+        "logo": favicon_logo("swishanalytics.com", "swish_analytics.png"),
+    },
+    "Dabble": {
+        "ats": "teamtailor",
+        "feed_url": "https://dabble.teamtailor.com/jobs.rss",
+        "logo": favicon_logo("dabble.com", "dabble.png"),
+    },
+    "FIFA": {
+        "ats": "pinpoint",
+        "feed_url": "https://fifa-careers.pinpointhq.com/postings.json",
+        "logo": favicon_logo("fifa.com", "fifa.png"),
+    },
     # The feed only lists the newest 20 of HKJC's ~300 openings; daily runs still catch new ones.
     "Hong Kong Jockey Club": {
         "ats": "successfactors",

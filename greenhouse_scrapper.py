@@ -180,7 +180,7 @@ try:
                 ],
             },
             "Urban Sports Club": {
-                "greenhouse_name": "urbansportsclub",
+                "greenhouse_name": "usc",
                 "logo": [
                     {
                         "url": "https://s2-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/761/500/resized/1616171296475.jpeg?1633091741",
@@ -212,15 +212,6 @@ try:
                     {
                         "url": "https://media.licdn.com/dms/image/v2/C4D0BAQECVe0MtzRTyw/company-logo_200_200/company-logo_200_200/0/1630542077380/geniussports_logo?e=2147483647&v=beta&t=RZaFIXUp2oosgnBrjfh2IADIcC6GG6Y-ESK9o26rEBg",
                         "filename": "genius_sports.png",
-                    }
-                ],
-            },
-            "Golden State Warriors": {
-                "greenhouse_name": "goldenstatewarriors",
-                "logo": [
-                    {
-                        "url": "https://upload.wikimedia.org/wikipedia/en/thumb/0/01/Golden_State_Warriors_logo.svg/1200px-Golden_State_Warriors_logo.svg.png",
-                        "filename": "golden_state_warriors.png",
                     }
                 ],
             },
@@ -287,15 +278,6 @@ try:
                     }
                 ],
             },
-            "Swish Analytics": {
-                "greenhouse_name": "swishanalytics",
-                "logo": [
-                    {
-                        "url": "https://s5-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/119/500/resized/Swish-Logo-2023-Black-Square-2.jpg?1693486896",
-                        "filename": "swish_analytics.png",
-                    }
-                ],
-            },
             "Catapult Sports": {
                 "greenhouse_name": "catapultsports",
                 "logo": [
@@ -329,15 +311,6 @@ try:
                     {
                         "url": "https://images.ctfassets.net/iiozhi00a8lc/VtQp1Uvhf7RPuqOjXgk2N/3527993b96002b528239944121b9c512/1.svg",
                         "filename": "mlb.png",
-                    }
-                ],
-            },
-            "Second Spectrum": {
-                "greenhouse_name": "secondspectrum",
-                "logo": [
-                    {
-                        "url": "",
-                        "filename": "second_spectrum.png",
                     }
                 ],
             },
@@ -377,15 +350,6 @@ try:
                     }
                 ],
             },
-            "Madison Square Garden": {
-                "greenhouse_name": "msgsports",
-                "logo": [
-                    {
-                        "url": "https://www.msgsports.com/wp-content/uploads/2020/03/MadisonSquareGarden_Sports_Logo_White.png",
-                        "filename": "msg.png",
-                    }
-                ],
-            },
             "NFL": {
                 "greenhouse_name": "nflcareers",
                 "logo": [
@@ -404,15 +368,6 @@ try:
                     }
                 ],
             },
-            "Philadelphia Phillies": {
-                "greenhouse_name": "philadelphiaphilliesrddepartment",
-                "logo": [
-                    {
-                        "url": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f0/Philadelphia_Phillies_%282019%29_logo.svg/169px-Philadelphia_Phillies_%282019%29_logo.svg.png",
-                        "filename": "philadelphia_phillies.png",
-                    }
-                ],
-            },
             "Denver Broncos": {
                 "greenhouse_name": "denverbroncosteamllc",
                 "logo": [
@@ -428,15 +383,6 @@ try:
                     {
                         "url": "https://s2-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/188/200/original/vertical-complete-logo-black_-_copia.png?1741191495",
                         "filename": "gympass.png",
-                    }
-                ],
-            },
-            "LA2028": {
-                "greenhouse_name": "la2028",
-                "logo": [
-                    {
-                        "url": "https://s3-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/127/700/original/LA28_Dual_Emblem_GradientScript_Prism.png?1644376425",
-                        "filename": "la2028.png",
                     }
                 ],
             },
@@ -464,15 +410,6 @@ try:
                     {
                         "url": "https://recruiting.cdn.greenhouse.io/job_board_renderer/job_board_configurations/banners/000/000/729/original/Greenhouse_JobPost_Header.png?1742397631",
                         "filename": "hudl.png",
-                    }
-                ],
-            },
-            "Headspace": {
-                "greenhouse_name": "hs",
-                "logo": [
-                    {
-                        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/013/260/original/headspace-logo-RGB-primary.png?1737157141",
-                        "filename": "headspace.png",
                     }
                 ],
             },
@@ -527,15 +464,6 @@ try:
                     {
                         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Seatgeek_logo.svg/500px-Seatgeek_logo.svg.png",
                         "filename": "seatgeek.png",
-                    }
-                ],
-            },
-            "gr8tech": {
-                "greenhouse_name": "gr8tech",
-                "logo": [
-                    {
-                        "url": "https://s101-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/140/610/original/Avatar_Eight_New_4.png?1779116548",
-                        "filename": "gr8tech.png",
                     }
                 ],
             },
@@ -719,24 +647,6 @@ try:
                     }
                 ],
             },
-            "ClassPass": {
-                "greenhouse_name": "classpass",
-                "logo": [
-                    {
-                        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/ClassPass_logo_%282026%29.png",
-                        "filename": "classpass.png",
-                    }
-                ],
-            },
-            "Mindbody": {
-                "greenhouse_name": "mindbody",
-                "logo": [
-                    {
-                        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Mindbody_logo.png",
-                        "filename": "mindbody.png",
-                    }
-                ],
-            },
             "Brooklyn Sports & Entertainment": {
                 "greenhouse_name": "bseglobal",
                 "logo": [
@@ -758,15 +668,6 @@ try:
             "Octagon": {
                 "greenhouse_name": "octagon",
                 "logo": [],
-            },
-            "Kambi": {
-                "greenhouse_name": "kambi",
-                "logo": [
-                    {
-                        "url": "https://s101-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/043/510/original/Kambi_Logo_2023.png?1673968948",
-                        "filename": "kambi.png",
-                    }
-                ],
             },
             "Eversports": {
                 "greenhouse_name": "eversports",

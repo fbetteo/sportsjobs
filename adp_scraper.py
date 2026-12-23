@@ -25,6 +25,40 @@ COMPANIES = {
                 "filename": "bostonceltics.png",
             }
         ],
+        "sport_list": ["Basketball"],
+    },
+    "Team Penske": {
+        "cid": "1a56a2c9-ef1e-4c36-9a77-290e5ccc8338",
+        "cc_id": "19000101_000001",
+        "logo": [
+            {
+                "url": "https://www.google.com/s2/favicons?domain=teampenske.com&sz=256",
+                "filename": "team_penske.png",
+            }
+        ],
+        "sport_list": [],  # IndyCar, NASCAR and IMSA have no tag on the site
+    },
+    "Tampa Bay Rays": {
+        "cid": "d4e6b608-831f-4a04-bdb6-f61493552d27",
+        "cc_id": "19000101_000001",
+        "logo": [
+            {
+                "url": "https://www.mlbstatic.com/team-logos/139.svg",
+                "filename": "tampa_bay_rays.svg",
+            }
+        ],
+        "sport_list": ["Baseball"],
+    },
+    "Minnesota Vikings": {
+        "cid": "79875354-b46d-4cef-b74b-aff52f5942af",
+        "cc_id": "19000101_000001",
+        "logo": [
+            {
+                "url": "https://upload.wikimedia.org/wikipedia/en/4/48/Minnesota_Vikings_logo.svg",
+                "filename": "minnesota_vikings.svg",
+            }
+        ],
+        "sport_list": ["Football - NFL"],
     },
 }
 
@@ -44,6 +78,7 @@ class ADPCompanyScraper(base_scraper.companyscraper.CompanyScraper):
         self.cid = attributes["cid"]
         self.cc_id = attributes["cc_id"]
         self.logo = attributes["logo"]
+        self.sport_list = attributes.get("sport_list")
         self.session = session or requests.Session()
         self.session.headers["User-Agent"] = (
             base_scraper.companyscraper.BROWSER_USER_AGENT
@@ -126,6 +161,8 @@ class ADPCompanyScraper(base_scraper.companyscraper.CompanyScraper):
             )
 
             other_data = {"company": self.company}
+            if self.sport_list is not None:
+                other_data["sport_list"] = self.sport_list
             salary = minimum_salary(requisition)
             if salary:
                 other_data["salary"] = salary

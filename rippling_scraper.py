@@ -64,15 +64,6 @@ try:
                     }
                 ],
             },
-            "PFF": {
-                "board_name": "pff-careers",
-                "logo": [
-                    {
-                        "url": "https://www.google.com/s2/favicons?domain=pff.com&sz=256",
-                        "filename": "pff.png",
-                    }
-                ],
-            },
             "boston_legacy_fc": {
                 "board_name": "nwsl-boston-open-positions",
                 "logo": [
@@ -168,9 +159,9 @@ try:
                 job_role_response = requests.get(
                     f'{url}/{job.get("id")}', headers=headers
                 )
-                if response.status_code != 200:
+                if job_role_response.status_code != 200:
                     print(
-                        f"Error in request for job role in {company}: {response.status_code}"
+                        f"Error in request for job role in {company}: {job_role_response.status_code}"
                     )
                     continue
                 job_role_data = job_role_response.json()
