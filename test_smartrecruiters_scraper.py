@@ -1,6 +1,11 @@
 import unittest
 
-from smartrecruiters_parsing import description_html, location_fields, public_job_url
+from smartrecruiters_parsing import (
+    description_html,
+    has_job_ad_template,
+    location_fields,
+    public_job_url,
+)
 
 
 class SmartRecruitersParsingTests(unittest.TestCase):
@@ -51,6 +56,16 @@ class SmartRecruitersParsingTests(unittest.TestCase):
         )
         self.assertEqual(fields["location_value"], "Vienna, Austria, Hybrid")
         self.assertEqual(fields["remote"], "Yes")
+
+
+    def test_job_ad_template_separates_brands_on_a_shared_board(self):
+        def posting(label):
+            return {"customField": [{"fieldLabel": "Job Ad Template", "valueLabel": label}]}
+
+        club = "CP - Soccer New York Red Bulls"
+        self.assertTrue(has_job_ad_template(posting(club), club))
+        self.assertFalse(has_job_ad_template(posting("RBDC trucks"), club))
+        self.assertFalse(has_job_ad_template({}, club))
 
 
 if __name__ == "__main__":

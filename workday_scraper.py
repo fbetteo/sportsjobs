@@ -337,6 +337,18 @@ COMPANIES = {
         ],
         "sport_list": ["Golf"],
     },
+    "Sporting Kansas City": {
+        "host": "osv-tifec.wd5.myworkdayjobs.com",
+        "tenant": "osv_tifec",
+        "site": "SportingKC",
+        "logo": [
+            {
+                "url": "https://www.google.com/s2/favicons?domain=sportingkc.com&sz=256",
+                "filename": "sporting_kansas_city.png",
+            }
+        ],
+        "sport_list": ["Football - Soccer"],
+    },
     "CAA": {
         "host": "caa.wd1.myworkdayjobs.com",
         "tenant": "caa",

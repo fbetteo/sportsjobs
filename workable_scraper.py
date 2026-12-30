@@ -90,6 +90,15 @@ COMPANIES = {
             }
         ],
     },
+    "Longshot Systems": {
+        "account": "longshot-systems-ltd",
+        "logo": [
+            {
+                "url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/84908/LONGSHOT-LOGO_FINAL-1000x254px-transparent-bg.png",
+                "filename": "longshot_systems.png",
+            }
+        ],
+    },
 }
 
 

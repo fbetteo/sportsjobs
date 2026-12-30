@@ -287,15 +287,6 @@ try:
                     }
                 ],
             },
-            "Kaizen Gaming": {
-                "greenhouse_name": "kaizengaming",
-                "logo": [
-                    {
-                        "url": "https://productioncms.kaizengaming.com/uploads/header_Logo_b1c17ae784.svg",
-                        "filename": "kaizen_gaming.png",
-                    }
-                ],
-            },
             "The Florida Panthers": {
                 "greenhouse_name": "thefloridapanthers",
                 "logo": [
@@ -365,6 +356,15 @@ try:
                     {
                         "url": "https://s6-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/224/900/resized/Diving_Eagle_Head.jpg?1678976564",
                         "filename": "philadelphia_eagles.png",
+                    }
+                ],
+            },
+            "Philadelphia Phillies": {
+                "greenhouse_name": "philliesbaseballoperations",
+                "logo": [
+                    {
+                        "url": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f0/Philadelphia_Phillies_%282019%29_logo.svg/169px-Philadelphia_Phillies_%282019%29_logo.svg.png",
+                        "filename": "philadelphia_phillies.png",
                     }
                 ],
             },

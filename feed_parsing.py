@@ -215,7 +215,8 @@ def parse_bamboohr_detail(text, url):
         "location": _join_unique(
             (location.get("city") or "").title(),
             location.get("state"),
-            location.get("addressCountry"),
+            # Remote jobs leave "location" empty and give only a country here.
+            location.get("addressCountry") or (job.get("atsLocation") or {}).get("country"),
         ),
         "hours": _hours(job.get("employmentStatusLabel")),
         "work_mode": None,

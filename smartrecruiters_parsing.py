@@ -11,6 +11,14 @@ def public_job_url(company_identifier: str, posting_id: str) -> str:
     return f"https://{SMARTRECRUITERS_DOMAIN}/{company_identifier}/{posting_id}"
 
 
+def has_job_ad_template(posting: dict, template: str) -> bool:
+    """Whether a posting carries this "Job Ad Template" label, which shared boards use per brand."""
+    return any(
+        field.get("fieldLabel") == "Job Ad Template" and field.get("valueLabel") == template
+        for field in posting.get("customField") or []
+    )
+
+
 def description_html(job_ad: dict) -> str:
     sections = job_ad.get("sections", {})
     parts = []
