@@ -242,6 +242,19 @@ class BambooHRTests(unittest.TestCase):
             },
         )
 
+    def test_remote_job_uses_the_country_from_ats_location(self):
+        # Regression: Canada Soccer's remote jobs had no location and were filed under the US.
+        opening = {
+            "jobOpeningName": "Data & Analytics Lead",
+            "location": {"city": None, "state": None, "addressCountry": None},
+            "atsLocation": {"country": "Canada", "state": None, "city": None},
+        }
+        posting = parse_bamboohr_detail(
+            json.dumps({"result": {"jobOpening": opening}}),
+            "https://canadasoccer.bamboohr.com/careers/64",
+        )
+        self.assertEqual(posting["location"], "Canada")
+
 
 if __name__ == "__main__":
     unittest.main()

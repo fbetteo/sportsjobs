@@ -163,6 +163,21 @@ COMPANIES = {
         "feed_url": "https://fifa-careers.pinpointhq.com/postings.json",
         "logo": favicon_logo("fifa.com", "fifa.png"),
     },
+    "Canada Soccer": {
+        "ats": "bamboohr",
+        "feed_url": "https://canadasoccer.bamboohr.com/careers/list",
+        "logo": favicon_logo("canadasoccer.com", "canada_soccer.png"),
+    },
+    "BetWarrior": {
+        "ats": "bamboohr",
+        "feed_url": "https://betwarrior.bamboohr.com/careers/list",
+        "logo": favicon_logo("betwarrior.com", "betwarrior.png"),
+    },
+    "EveryMatrix": {
+        "ats": "teamtailor",
+        "feed_url": "https://everymatrix.teamtailor.com/jobs.rss",
+        "logo": favicon_logo("everymatrix.com", "everymatrix.png"),
+    },
     # The feed only lists the newest 20 of HKJC's ~300 openings; daily runs still catch new ones.
     "Hong Kong Jockey Club": {
         "ats": "successfactors",

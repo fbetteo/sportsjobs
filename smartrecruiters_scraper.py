@@ -7,6 +7,7 @@ from job_titles import title_matches_keywords
 from smartrecruiters_parsing import (
     SMARTRECRUITERS_DOMAIN,
     description_html,
+    has_job_ad_template,
     location_fields,
     public_job_url,
 )
@@ -60,6 +61,28 @@ COMPANIES = {
         ],
         "sport_list": ["Baseball"],
     },
+    "CF Montréal": {
+        "identifier": "CFMontreal",
+        "logo": [
+            {
+                "url": "https://www.google.com/s2/favicons?domain=cfmontreal.com&sz=256",
+                "filename": "cf_montreal.png",
+            }
+        ],
+        "sport_list": ["Football - Soccer"],
+    },
+    # The Red Bull board is mostly energy drink jobs; the club's postings carry this template label.
+    "New York Red Bulls": {
+        "identifier": "redbull",
+        "job_ad_template": "CP - Soccer New York Red Bulls",
+        "logo": [
+            {
+                "url": "https://www.google.com/s2/favicons?domain=newyorkredbulls.com&sz=256",
+                "filename": "new_york_red_bulls.png",
+            }
+        ],
+        "sport_list": ["Football - Soccer"],
+    },
 }
 
 API_URL = "https://api.smartrecruiters.com/v1/companies"
@@ -75,6 +98,7 @@ class SmartRecruitersCompanyScraper(base_scraper.companyscraper.CompanyScraper):
         self.identifier = attributes["identifier"]
         self.logo = attributes["logo"]
         self.sport_list = attributes.get("sport_list")
+        self.job_ad_template = attributes.get("job_ad_template")
         self.session = session or requests.Session()
         self.keywords = [*self.keywords, "ai", "quant", "trader", "trading"]
 
@@ -100,6 +124,13 @@ class SmartRecruitersCompanyScraper(base_scraper.companyscraper.CompanyScraper):
             postings.extend(page)
             if not page or len(postings) >= data.get("totalFound", 0):
                 break
+
+        if self.job_ad_template:
+            postings = [
+                posting
+                for posting in postings
+                if has_job_ad_template(posting, self.job_ad_template)
+            ]
 
         jobs = []
         for posting in postings:
